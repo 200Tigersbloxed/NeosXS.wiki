@@ -4,4 +4,4 @@ Welcome to the NeosXS wiki!
 
 ## Developer Documentation
 
-+ NeosXSLib
++ [NeosXSLib](https://github.com/200Tigersbloxed/NeosXS/wiki/NeosXSLib)
