@@ -262,4 +262,5 @@ Sends an error via. Console.Log()
 ***
 
 *GlobalSupressions.cs is not a part of NeosXS*
+
 *NeosXS_Headless is an example of NeosXSLib, NOT a separate library*
