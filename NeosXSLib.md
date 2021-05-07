@@ -167,3 +167,99 @@ The messages received will be split into 3 strings. The messageType is parsed fr
 
 ***
 
+### XSHelper.cs
+
+The class meant to send notifications to XSOverlay easily.
+
+#### Public Variables
+
+There are no public variables.
+
+#### Voids
+
+`SendNotification(int Port, string title, string content, int messageType = 0, int index = 0, float timeout = 0.5f, float height = 175, float opacity = 1, float volume = 0.7f, string audioPath = "", bool useBae64Icon = false, string icon = "", string sourceApp = "")`
+
+Only Port, title, and content are required, the others are optional. For info on what the variables are, see the [XSOverlay Notifications API Documentation](https://xiexe.github.io/XSOverlayDocumentation/#/NotificationsAPI).
+
+***
+
+### NotificationSender.cs
+
+Just passes through SendNotification, but with presets for certain messageTypes.
+
+#### Public Variables
+
+There are no public variables.
+
+#### Voids
+
+`OnUserJoined(string username, string platform, int XSOPort)`
+
+Sends the preset OnUserJoined to the XSHelper.
+
+`OnUserLeft(string username, int XSOPort)`
+
+Sends the preset OnUserLeft to the XSHelper.
+
+`UserPresentInWorldChanged(string username, bool value, int XSOPort)`
+
+Sends the preset UserPresentInWorldChanged to the XSHelper.
+
+`UserPresentInHeadsetChanged(string username, bool value, int XSOPort)`
+
+Sends the preset UserPresentInHeadsetChanged to the XSHelper.
+
+***
+
+### LogHelper.cs
+
+Meant to make logging easy for both the Plugin and Non-Plugin. Should be avoided if you can't use either `Console.Log()` or `UniLog.Log`.
+
+***
+
+While `NEOS_PLUGIN` is defined,
+
+#### Public Variables
+
+There are no public variables
+
+#### Voids
+
+`Debug()`
+
+Sends a Debug via. UniLog
+
+`Warn()`
+
+Sends a warning via. UniLog
+
+`Error()`
+
+Sends an error via. Unilog
+
+***
+
+While `NEOS_PLUGIN` is not defined,
+
+#### Public Variables
+
+There are no public variables.
+
+#### Voids
+
+`Debug()`
+
+Sends a Debug via. Console.Log()
+
+`Warn()`
+
+Sends a warning via. Console.Log()
+
+`Error()`
+
+Sends an error via. Console.Log()
+
+***
+
+*GlobalSupressions.cs is not a part of NeosXS*
+*NeosXS_Headless is an example of NeosXSLib, NOT a separate library*
