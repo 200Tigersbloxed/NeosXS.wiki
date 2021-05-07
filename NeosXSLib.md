@@ -108,3 +108,62 @@ NeosXSAPI.UpdateXSOPort()
 ```
 
 This will probably be redone in the future to remove the XSOPortAPI and have UpdateXSOPort have an int parameter.
+
+***
+
+### WebsocketHelper.cs
+
+WebsocketHelper is made to control the Websocket easily all within one class. This usually shouldn't be called directly, but you can if you need to.
+
+Note that all voids and variables and the class itself are/is a static class. You cannot initiate this class with a new identifier.
+
+#### Public Variables
+
+`WebsocketServer wssv`
+
+The WebsocketServer. This derives from websocket-sharp.
+
+`bool IsSocketServerListenting`
+
+A boolean that is set manually after starting or stopping the websocket. May be better to use wssv to check if the WebsocketServer is listening if you need it to be correct.
+
+`string host`
+
+The IP Address the websocket runs on.
+
+`int port`
+
+The port the websocket runs on.
+
+`int XSOPort`
+
+The port that XSOverlay runs on. SHouldn't be changed unless you really cannot have it running on 42069.
+
+`int ComponentsEnabled`
+
+Only used when the plugin version of NeosXS is used.
+
+#### Voids
+
+`WebSocketServer StartSocket()`
+
+Attempts to start the websocket. Using the return is optional, but you can also use wssv.
+
+`StopSocket()`
+
+Will stop the socket. Will not stop the socket if ComponentsEnabled is greater than 0.
+
+`WebSocketServer RestartSocket()`
+
+Will restart the socket. Recommended to use this rather than StopSocket() and then StartSocket(). Using the return is optional, but you can also use wssv.
+
+***
+
+### NeosXSWSB : WebSocketBehavior
+
+The behavior class to handle Websocket Events such as messages. Inside of WebsocketHelper.cs
+
+The messages received will be split into 3 strings. The messageType is parsed from the first string with the messageType Enum, the username is usually the second split, and any extras are the third string split. There is a Custom message type, which can be sent with the identifier `custom`.
+
+***
+
